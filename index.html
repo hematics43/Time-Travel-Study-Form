@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Time Travel Study Form</title>
+  <style>
+    /* 🌌 Background */
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #0d111d, #1a2340, #0d1b3a);
+      background-size: 200% 200%;
+      animation: bgMove 12s ease-in-out infinite;
+      color: #fff;
+    }
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* 📦 Container */
+    .container {
+      width: min(950px, 100%);
+      border-radius: 18px;
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      background: rgba(20, 30, 60, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      animation: fadeIn 0.6s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 🏷️ Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 22px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    /* 🔘 Buttons */
+    .btn {
+      background: linear-gradient(135deg, #4ea5ff, #2374d3);
+      border: none;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      margin-left: 8px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.15);
+      transition: transform .15s ease, background .3s ease;
+    }
+    .btn:hover { background: linear-gradient(135deg, #62b3ff, #2a82e0); }
+    .btn:active { transform: scale(0.96); }
+
+    /* 📑 Form Frame */
+    iframe {
+      width: 100%;
+      height: min(1200px, calc(100vh - 220px));
+      border: none;
+      display: block;
+      background: #fff;
+    }
+
+    /* 📌 Footer */
+    footer {
+      text-align: center;
+      padding: 12px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.85);
+      background: rgba(0,0,0,0.25);
+    }
+
+    /* 💖 Thanks & Share */
+    .bottom-bar {
+      text-align: center;
+      margin-top: 8px;
+    }
+    .thanks {
+      display: block;
+      font-size: 12px;
+      color: #ffd6e7;
+      font-style: italic;
+      margin-bottom: 6px;
+    }
+    .share-btn {
+      background: linear-gradient(135deg, #ff6ad5, #ff3b8d);
+      border: none;
+      padding: 7px 16px;
+      border-radius: 20px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transition: transform .15s ease, box-shadow .25s ease;
+    }
+    .share-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    /* 📝 Trusted Note Popup */
+    .note-popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 99;
+      backdrop-filter: blur(6px);
+    }
+    .note-box {
+      background: rgba(25, 35, 65, 0.9);
+      border-radius: 16px;
+      padding: 22px;
+      max-width: 420px;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+      animation: scaleIn .3s ease;
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .note-box h2 {
+      font-size: 19px;
+      margin-bottom: 10px;
+      color: #4ea5ff;
+    }
+    .note-box p {
+      font-size: 14px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .note-box button {
+      background: linear-gradient(135deg, #4ea5ff, #2374d3);
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🕒 Time Travel Study Form</h1>
+      <div>
+        <button class="btn" onclick="openNote()">ℹ Note</button>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdbSmEuXEtrVAdnZIXyilUJ1JRxh0HsKV0sP62EvZDfAAeOTQ/viewform?usp=header" target="_blank">Open in New Tab</a>
+      </div>
+    </header>
+
+    <!-- Embed Google Form -->
+    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdbSmEuXEtrVAdnZIXyilUJ1JRxh0HsKV0sP62EvZDfAAeOTQ/viewform?embedded=true" loading="lazy"></iframe>
+
+    <footer>
+    If not loading, use “Open in New Tab”.
+    </footer>
+
+    <!-- Lovely Thanks + Share -->
+    <div class="bottom-bar">
+      <span class="thanks">💖 Thank you for taking the time to share your thoughts 🌸</span>
+      <button class="share-btn" onclick="shareForm()">📤 Please Share & Support</button>
+    </div>
+  </div>
+
+  <!-- Trusted Note Popup -->
+  <div class="note-popup" id="notePopup">
+    <div class="note-box">
+      <h2>Trusted Note</h2>
+      <p>
+        ✅ Only for <b>Research & idea</b>.<br><br>
+        🔒 Your answers are private & secured by Google.<br><br>
+        📝 Please answer honestly for accurate study results.<br><br>
+        🌐 You can also open the form directly in a new tab.
+      </p>
+      <button onclick="closeNote()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    function openNote() {
+      document.getElementById("notePopup").style.display = "flex";
+    }
+    function closeNote() {
+      document.getElementById("notePopup").style.display = "none";
+    }
+
+    // 📤 Share function
+    function shareForm() {
+      const url = "https://docs.google.com/forms/d/e/1FAIpQLSdbSmEuXEtrVAdnZIXyilUJ1JRxh0HsKV0sP62EvZDfAAeOTQ/viewform?usp=header";
+      const text = "🕒 Participate in this Time Travel Study! Share your thoughts here:";
+      
+      if (navigator.share) {
+        navigator.share({ title: "Time Travel Study", text, url });
+      } else {
+        navigator.clipboard.writeText(url);
+        alert("📋 Link copied! You can now share it anywhere.");
+      }
+    }
+  </script>
+</body>
+</html>
