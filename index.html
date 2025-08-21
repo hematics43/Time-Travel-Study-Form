@@ -13,7 +13,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 20px;
+      padding: 10px;
       background: linear-gradient(135deg, #0d111d, #1a2340, #0d1b3a);
       background-size: 200% 200%;
       animation: bgMove 12s ease-in-out infinite;
@@ -27,7 +27,8 @@
 
     /* 📦 Container */
     .container {
-      width: min(950px, 100%);
+      width: 100%;
+      max-width: 950px;
       border-radius: 18px;
       backdrop-filter: blur(18px) saturate(160%);
       -webkit-backdrop-filter: blur(18px) saturate(160%);
@@ -36,6 +37,8 @@
       box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
       overflow: hidden;
       animation: fadeIn 0.6s ease;
+      display: flex;
+      flex-direction: column;
     }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(20px); }
@@ -45,15 +48,18 @@
     /* 🏷️ Header */
     header {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      padding: 18px 22px;
+      padding: 14px 16px;
       border-bottom: 1px solid rgba(255,255,255,0.1);
+      gap: 8px;
     }
     h1 {
-      font-size: 22px;
+      font-size: 18px;
       font-weight: 600;
       letter-spacing: 0.5px;
+      margin: 0;
     }
 
     /* 🔘 Buttons */
@@ -61,14 +67,15 @@
       background: linear-gradient(135deg, #4ea5ff, #2374d3);
       border: none;
       color: #fff;
-      padding: 9px 16px;
+      padding: 9px 14px;
       border-radius: 10px;
       font-weight: 600;
       font-size: 14px;
       cursor: pointer;
-      margin-left: 8px;
+      margin-left: 6px;
       box-shadow: 0 4px 15px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.15);
       transition: transform .15s ease, background .3s ease;
+      white-space: nowrap;
     }
     .btn:hover { background: linear-gradient(135deg, #62b3ff, #2a82e0); }
     .btn:active { transform: scale(0.96); }
@@ -76,7 +83,7 @@
     /* 📑 Form Frame */
     iframe {
       width: 100%;
-      height: min(1200px, calc(100vh - 220px));
+      min-height: 70vh;
       border: none;
       display: block;
       background: #fff;
@@ -85,7 +92,7 @@
     /* 📌 Footer */
     footer {
       text-align: center;
-      padding: 12px;
+      padding: 10px;
       font-size: 13px;
       color: rgba(255,255,255,0.85);
       background: rgba(0,0,0,0.25);
@@ -94,7 +101,7 @@
     /* 💖 Thanks & Share */
     .bottom-bar {
       text-align: center;
-      margin-top: 8px;
+      padding: 12px;
     }
     .thanks {
       display: block;
@@ -106,10 +113,10 @@
     .share-btn {
       background: linear-gradient(135deg, #ff6ad5, #ff3b8d);
       border: none;
-      padding: 7px 16px;
+      padding: 8px 18px;
       border-radius: 20px;
       color: #fff;
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 600;
       cursor: pointer;
       box-shadow: 0 5px 15px rgba(0,0,0,0.3);
@@ -130,12 +137,14 @@
       align-items: center;
       z-index: 99;
       backdrop-filter: blur(6px);
+      padding: 15px;
     }
     .note-box {
       background: rgba(25, 35, 65, 0.9);
       border-radius: 16px;
-      padding: 22px;
+      padding: 20px;
       max-width: 420px;
+      width: 100%;
       color: #fff;
       border: 1px solid rgba(255,255,255,0.12);
       box-shadow: 0 12px 30px rgba(0,0,0,0.5);
@@ -146,14 +155,14 @@
       to { opacity: 1; transform: scale(1); }
     }
     .note-box h2 {
-      font-size: 19px;
+      font-size: 18px;
       margin-bottom: 10px;
       color: #4ea5ff;
     }
     .note-box p {
       font-size: 14px;
       line-height: 1.5;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .note-box button {
       background: linear-gradient(135deg, #4ea5ff, #2374d3);
@@ -164,6 +173,14 @@
       font-weight: 600;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+
+    /* 📱 Mobile tweaks */
+    @media (max-width: 600px) {
+      h1 { font-size: 16px; text-align: center; width: 100%; }
+      header { flex-direction: column; align-items: stretch; }
+      .btn { margin: 4px 0 0 0; width: 100%; text-align: center; }
+      iframe { min-height: 75vh; }
     }
   </style>
 </head>
@@ -181,7 +198,7 @@
     <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdbSmEuXEtrVAdnZIXyilUJ1JRxh0HsKV0sP62EvZDfAAeOTQ/viewform?embedded=true" loading="lazy"></iframe>
 
     <footer>
-    If not loading, use “Open in New Tab”.
+      If not loading, use “Open in New Tab”.
     </footer>
 
     <!-- Lovely Thanks + Share -->
@@ -199,8 +216,10 @@
         ✅ Only for <b>Research & idea</b>.<br><br>
         🔒 Your answers are private & secured by Google.<br><br>
         📝 Please answer honestly for accurate study results.<br><br>
-        🌐 You can also open the form directly in a new tab.
-      </p>
+        🌐 You can also open the form directly in a new tab.<br><br>
+        ⁉️ Please answer all the questions if possible.<br><br>
+        💭 Think and answer<br><br>
+        🚀 Share and Support</p>
       <button onclick="closeNote()">Close</button>
     </div>
   </div>
