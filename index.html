@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Time Travel Study Form</title>
+  <title>Time Travel Research Form</title>
   <style>
     /* 🌌 Background */
     body {
@@ -14,10 +14,10 @@
       justify-content: center;
       align-items: center;
       padding: 10px;
-      background: linear-gradient(135deg, #0d111d, #1a2340, #0d1b3a);
+      background: linear-gradient(135deg, #333feb, #1a2340, #0d1b3a);
       background-size: 200% 200%;
       animation: bgMove 12s ease-in-out infinite;
-      color: #fff;
+      color: hsl(0, 0%, 97%);
     }
     @keyframes bgMove {
       0% { background-position: 0% 50%; }
@@ -30,13 +30,13 @@
       width: 100%;
       max-width: 950px;
       border-radius: 18px;
-      backdrop-filter: blur(18px) saturate(160%);
+      backdrop-filter: blur(180px) saturate(160%);
       -webkit-backdrop-filter: blur(18px) saturate(160%);
-      background: rgba(20, 30, 60, 0.65);
+      background: rgba(14, 70, 238, 0.65);
       border: 1px solid rgba(255, 255, 255, 0.12);
       box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
       overflow: hidden;
-      animation: fadeIn 0.6s ease;
+      animation: fadeIn 1s ease;
       display: flex;
       flex-direction: column;
     }
@@ -51,8 +51,8 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 16px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 8px 16px;
+      border-bottom: 1px solid rgba(11, 214, 119, 0.1);
       gap: 8px;
     }
     h1 {
@@ -182,30 +182,116 @@
       .btn { margin: 4px 0 0 0; width: 100%; text-align: center; }
       iframe { min-height: 75vh; }
     }
+    :root {
+  --slogan-height: 28px;      /* line height of one slogan */
+  --slogan-speed: 10s;        /* total loop duration */
+}
+
+.tagline {
+  position: relative;
+  overflow: hidden;
+  height: var(--slogan-height);
+  margin: 4px 0 2px 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.tagline .label {
+  font-size: 13px;
+  opacity: .85;
+  margin-right: 8px;
+}
+
+.roller-wrap {
+  height: var(--slogan-height);
+  line-height: var(--slogan-height);
+  mask-image: linear-gradient(to bottom, transparent 0, black 12%, black 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, black 12%, black 88%, transparent 100%);
+}
+
+.roller {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  animation: roll var(--slogan-speed) linear infinite;
+}
+
+.roller li {
+  height: var(--slogan-height);
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  letter-spacing: .3px;
+  background: linear-gradient(90deg, #8fd3ff, #ff76c7, #8ec5ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  white-space: nowrap;
+}
+
+/* Pause on hover/focus */
+.tagline:hover .roller,
+.tagline:focus-within .roller { animation-play-state: paused; }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .roller { animation: none; }
+}
+
+/* Keyframes: adjust item count if you change list length */
+@keyframes roll {
+  0%   { transform: translateY(0); }
+  20%  { transform: translateY(0); }
+  25%  { transform: translateY(calc(-1 * var(--slogan-height))); }
+  45%  { transform: translateY(calc(-1 * var(--slogan-height))); }
+  50%  { transform: translateY(calc(-2 * var(--slogan-height))); }
+  70%  { transform: translateY(calc(-2 * var(--slogan-height))); }
+  75%  { transform: translateY(calc(-3 * var(--slogan-height))); }
+  95%  { transform: translateY(calc(-3 * var(--slogan-height))); }
+  100% { transform: translateY(0); } /* loop back to start */
+}
+
+/* Small screens */
+@media (max-width: 600px) {
+  :root { --slogan-height: 26px; }
+  .tagline .label { display:none; }
+}
+
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <h1>🕒 Time Travel Study Form</h1>
+      <div class="tagline" aria-live="polite">
+  <span class="label"></span>
+  <div class="roller-wrap">
+    <ul class="roller">
+      <li>Travel Far, Move Free.</li>
+      <li>Keep Moving, Keep Exploring.</li>
+      <li>Time Moves, You Travel.</li>
+      <li>Move Forward, Travel Forever.</li>
+    </ul>
+  </div>
+</div>
+
+      <h1>🕒 Time Travel Research Form</h1>
       <div>
         <button class="btn" onclick="openNote()">ℹ Note</button>
-        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdbSmEuXEtrVAdnZIXyilUJ1JRxh0HsKV0sP62EvZDfAAeOTQ/viewform?usp=header" target="_blank">Open in New Tab</a>
-      </div>
+            </div>
     </header>
 
     <!-- Embed Google Form -->
     <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdbSmEuXEtrVAdnZIXyilUJ1JRxh0HsKV0sP62EvZDfAAeOTQ/viewform?embedded=true" loading="lazy"></iframe>
-
-    <footer>
-      If not loading, use “Open in New Tab”.
-    </footer>
-
     <!-- Lovely Thanks + Share -->
     <div class="bottom-bar">
-      <span class="thanks">💖 Thank you for taking the time to share your thoughts 🌸</span>
-      <button class="share-btn" onclick="shareForm()">📤 Please Share & Support</button>
-    </div>
+  <span class="thanks">💖 Thank you for taking the time to share your thoughts 🌸</span>
+  <button class="share-btn" onclick="shareForm()">📤 Please Share & Support</button>
+  <div id="shareLinkBox" style="margin-top:8px; font-size:13px; word-break:break-word; display:none;">
+    🔗 <a id="shareLink" href="#" target="_blank" style="color:#62b3ff; text-decoration:none;"></a>
+  </div>
+</div>
+
   </div>
 
   <!-- Trusted Note Popup -->
@@ -225,6 +311,25 @@
   </div>
 
   <script>
+    function shareForm() {
+  const url = "https://hematics43.github.io/Time-Travel-Study-Form/";
+  const text = "🕒 Participate in this Time Travel Study! Share your thoughts here:";
+
+  // show link below button
+  const linkBox = document.getElementById("shareLinkBox");
+  const linkEl = document.getElementById("shareLink");
+  linkEl.href = url;
+  linkEl.textContent = url;
+  linkBox.style.display = "block";
+
+  if (navigator.share) {
+    navigator.share({ title: "Time Travel Study", text, url });
+  } else {
+    navigator.clipboard.writeText(url);
+    alert("📋 Link copied! You can also copy it from below.");
+  }
+}
+
     function openNote() {
       document.getElementById("notePopup").style.display = "flex";
     }
@@ -234,7 +339,7 @@
 
     // 📤 Share function
     function shareForm() {
-      const url = "https://docs.google.com/forms/d/e/1FAIpQLSdbSmEuXEtrVAdnZIXyilUJ1JRxh0HsKV0sP62EvZDfAAeOTQ/viewform?usp=header";
+      const url = "https://hematics43.github.io/Time-Travel-Study-Form/";
       const text = "🕒 Participate in this Time Travel Study! Share your thoughts here:";
       
       if (navigator.share) {
